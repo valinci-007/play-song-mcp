@@ -1,0 +1,14 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Local config, logs and OS files
+.env
+*.log
+.DS_Store

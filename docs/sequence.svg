@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="690" viewBox="0 0 960 690" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>What happens when you say "play", then "pause"</title>
+  <style>
+    .h { fill: #111827; font-size: 22px; font-weight: 700; }
+    .t { fill: #111827; font-size: 14px; font-weight: 600; }
+    .s { fill: #4B5563; font-size: 12px; }
+    .m { fill: #1F2937; font-size: 12.5px; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #9A3412; }
+    .life { stroke: #D1D5DB; stroke-width: 1.4; stroke-dasharray: 4 4; }
+    .a { stroke: #4B5563; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .r { stroke: #9CA3AF; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrowg); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+    <marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9CA3AF"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="690" rx="16" fill="#FFFFFF"/>
+  <text x="40" y="44" class="h">“Play Here Comes the Sun”, then “pause”</text>
+
+  <!-- Participants: x = 100, 280, 480, 690, 870 -->
+  <rect x="35" y="64" width="130" height="40" rx="20" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <text x="100" y="89" class="t" text-anchor="middle">You</text>
+  <rect x="200" y="64" width="160" height="40" rx="8" fill="#EEF2FF" stroke="#6366F1"/>
+  <text x="280" y="89" class="t" text-anchor="middle">Claude (MCP client)</text>
+  <rect x="395" y="64" width="170" height="40" rx="8" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="480" y="89" class="t" text-anchor="middle">play-song server</text>
+  <rect x="610" y="64" width="160" height="40" rx="8" fill="#F0F9FF" stroke="#0284C7"/>
+  <text x="690" y="89" class="t" text-anchor="middle">yt-dlp · YouTube</text>
+  <rect x="800" y="64" width="140" height="40" rx="8" fill="#F5F3FF" stroke="#7C3AED"/>
+  <text x="870" y="89" class="t" text-anchor="middle">Chrome</text>
+
+  <line x1="100" y1="104" x2="100" y2="670" class="life"/>
+  <line x1="280" y1="104" x2="280" y2="670" class="life"/>
+  <line x1="480" y1="104" x2="480" y2="670" class="life"/>
+  <line x1="690" y1="104" x2="690" y2="670" class="life"/>
+  <line x1="870" y1="104" x2="870" y2="670" class="life"/>
+
+  <!-- Play -->
+  <text x="190" y="137" class="m" text-anchor="middle">“play Here Comes the Sun”</text>
+  <path d="M100,145 L278,145" class="a"/>
+
+  <text x="380" y="177" class="code" text-anchor="middle">play_song(query)</text>
+  <path d="M280,185 L478,185" class="a"/>
+
+  <text x="585" y="217" class="code" text-anchor="middle">ytsearch5:query</text>
+  <path d="M480,225 L688,225" class="a"/>
+
+  <text x="585" y="257" class="m" text-anchor="middle">5 results: id, title, length</text>
+  <path d="M690,265 L482,265" class="r"/>
+
+  <rect x="395" y="282" width="250" height="44" rx="6" fill="#FFFBEB" stroke="#F59E0B"/>
+  <text x="520" y="300" class="code" text-anchor="middle" style="fill:#92400E">pick_best()</text>
+  <text x="520" y="317" class="s" text-anchor="middle">skip live, Shorts and compilations</text>
+
+  <text x="675" y="347" class="m" text-anchor="middle">open the URL, reusing the YouTube tab</text>
+  <path d="M480,355 L868,355" class="a"/>
+
+  <text x="675" y="387" class="m" text-anchor="middle">tab opened</text>
+  <path d="M870,395 L482,395" class="r"/>
+
+  <text x="380" y="427" class="code" text-anchor="middle">{playing: title, url}</text>
+  <path d="M480,435 L282,435" class="r"/>
+
+  <text x="190" y="467" class="m" text-anchor="middle">“Playing Here Comes the Sun”</text>
+  <path d="M280,475 L102,475" class="r"/>
+
+  <!-- Divider -->
+  <line x1="40" y1="500" x2="920" y2="500" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="920" y="494" class="s" text-anchor="end">later</text>
+
+  <!-- Pause -->
+  <text x="190" y="527" class="m" text-anchor="middle">“pause”</text>
+  <path d="M100,535 L278,535" class="a"/>
+
+  <text x="380" y="567" class="code" text-anchor="middle">pause_music()</text>
+  <path d="M280,575 L478,575" class="a"/>
+
+  <text x="675" y="607" class="m" text-anchor="middle">AppleScript → JavaScript: <tspan class="code">video.pause()</tspan></text>
+  <path d="M480,615 L868,615" class="a"/>
+
+  <text x="675" y="647" class="code" text-anchor="middle">{paused: true, position: "1:23 / 3:12"}</text>
+  <path d="M870,655 L482,655" class="r"/>
+</svg>

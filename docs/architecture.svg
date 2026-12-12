@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>play-song-mcp architecture</title>
+  <style>
+    .h { fill: #111827; font-size: 22px; font-weight: 700; }
+    .sub { fill: #6B7280; font-size: 14px; }
+    .t { fill: #111827; font-size: 15px; font-weight: 600; }
+    .s { fill: #4B5563; font-size: 12.5px; }
+    .lbl { fill: #374151; font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; fill: #9A3412; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #1F2937; }
+    .a { stroke: #6B7280; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    .ab { stroke: #6B7280; stroke-width: 1.6; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="660" rx="16" fill="#FFFFFF"/>
+  <text x="40" y="44" class="h">play-song-mcp</text>
+  <text x="208" y="44" class="sub">say “play &lt;song&gt;” to an AI assistant and it plays on your Mac</text>
+
+  <!-- User and client -->
+  <rect x="40" y="70" width="250" height="56" rx="28" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <text x="165" y="94" class="t" text-anchor="middle">You</text>
+  <text x="165" y="113" class="s" text-anchor="middle">“play Here Comes the Sun”</text>
+  <path d="M290,98 L358,98" class="a"/>
+
+  <rect x="360" y="70" width="560" height="56" rx="10" fill="#EEF2FF" stroke="#6366F1"/>
+  <text x="640" y="94" class="t" text-anchor="middle">MCP client: Claude Code · Claude Desktop · Cursor</text>
+  <text x="640" y="113" class="s" text-anchor="middle">the model reads the tool descriptions and decides which tool to call</text>
+
+  <path d="M640,126 L640,168" class="a"/>
+  <text x="650" y="152" class="lbl">stdio (JSON-RPC) · the app launches the server</text>
+
+  <!-- Server -->
+  <rect x="40" y="170" width="880" height="150" rx="12" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="60" y="196" class="t">play-song MCP server</text>
+  <text x="230" y="196" class="s">Python · MCP SDK · 7 tools with typed results and model-readable errors</text>
+
+  <rect x="60" y="212" width="195" height="36" rx="8" fill="#FFFFFF" stroke="#EA580C"/>
+  <text x="157" y="235" class="mono" text-anchor="middle">play_song</text>
+  <rect x="265" y="212" width="195" height="36" rx="8" fill="#FFFFFF" stroke="#EA580C"/>
+  <text x="362" y="235" class="mono" text-anchor="middle">search_songs</text>
+  <rect x="470" y="212" width="195" height="36" rx="8" fill="#FFFFFF" stroke="#EA580C"/>
+  <text x="567" y="235" class="mono" text-anchor="middle">play_video</text>
+  <rect x="675" y="212" width="225" height="36" rx="8" fill="#FFFFFF" stroke="#EA580C"/>
+  <text x="787" y="235" class="mono" text-anchor="middle">now_playing</text>
+
+  <rect x="60" y="262" width="195" height="36" rx="8" fill="#FFFFFF" stroke="#EA580C"/>
+  <text x="157" y="285" class="mono" text-anchor="middle">pause_music</text>
+  <rect x="265" y="262" width="195" height="36" rx="8" fill="#FFFFFF" stroke="#EA580C"/>
+  <text x="362" y="285" class="mono" text-anchor="middle">resume_music</text>
+  <rect x="470" y="262" width="195" height="36" rx="8" fill="#FFFFFF" stroke="#EA580C"/>
+  <text x="567" y="285" class="mono" text-anchor="middle">stop_music</text>
+  <text x="787" y="285" class="s" text-anchor="middle">blocking calls run in a worker thread</text>
+
+  <!-- Server to modules -->
+  <path d="M240,320 L240,378" class="a"/>
+  <text x="250" y="354" class="lbl">1 · find the song</text>
+  <path d="M710,320 L710,378" class="a"/>
+  <text x="720" y="354" class="lbl">2 · open it / control playback</text>
+
+  <!-- youtube.py -->
+  <rect x="40" y="380" width="420" height="140" rx="12" fill="#F0F9FF" stroke="#0284C7"/>
+  <text x="60" y="408" class="t">youtube.py</text>
+  <text x="60" y="432" class="s">yt-dlp search, titles and ids only: about 1 s, no API key</text>
+  <text x="60" y="456" class="code">ytsearch5:&lt;query&gt; → 5 candidates</text>
+  <text x="60" y="480" class="s">pick_best(): skip live streams, Shorts (under 30 s)</text>
+  <text x="60" y="498" class="s">and compilations (over 20 min); else the top result</text>
+
+  <!-- player.py -->
+  <rect x="500" y="380" width="420" height="140" rx="12" fill="#F5F3FF" stroke="#7C3AED"/>
+  <text x="520" y="408" class="t">player.py</text>
+  <text x="520" y="432" class="s"><tspan class="code">open -a "Google Chrome" &lt;url&gt;</tspan>  no permission needed</text>
+  <text x="520" y="456" class="s">AppleScript: point the open YouTube tab at the new song</text>
+  <text x="520" y="474" class="s">so songs don't overlap (8 s timeout, then new tab)</text>
+  <text x="520" y="498" class="s">AppleScript → JavaScript: video.pause() / play() / state</text>
+
+  <!-- Modules to external -->
+  <path d="M240,520 L240,576" class="ab"/>
+  <text x="250" y="552" class="lbl">HTTPS</text>
+  <path d="M710,520 L710,576" class="a"/>
+  <text x="720" y="552" class="lbl">Apple Events</text>
+
+  <rect x="40" y="578" width="420" height="56" rx="10" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <text x="250" y="602" class="t" text-anchor="middle">YouTube</text>
+  <text x="250" y="621" class="s" text-anchor="middle">search results (nothing is downloaded)</text>
+
+  <rect x="500" y="578" width="420" height="56" rx="10" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <text x="710" y="602" class="t" text-anchor="middle">Google Chrome  ·  YouTube tab</text>
+  <text x="710" y="621" class="s" text-anchor="middle">the &lt;video&gt; element plays, pauses and resumes</text>
+</svg>
