@@ -80,20 +80,28 @@ git clone https://github.com/valinci-007/play-song-mcp.git
 cd play-song-mcp
 uv venv .venv
 uv pip install -e ".[dev]"
-.venv/bin/play-song-mcp --play "Here Comes the Sun Beatles"    # try it from the terminal
+# try it from the terminal
+.venv/bin/play-song-mcp --play "Here Comes the Sun Beatles"
 ```
 
 **Connect Claude Code** (`--scope user` makes it available in every project):
 
 ```bash
-claude mcp add --scope user play-song -- /path/to/play-song-mcp/.venv/bin/play-song-mcp
+claude mcp add --scope user play-song -- \
+  /path/to/play-song-mcp/.venv/bin/play-song-mcp
 ```
 
 **Claude Desktop or Cursor:** add this to `claude_desktop_config.json` (Settings → Developer →
 Edit Config) or `~/.cursor/mcp.json`:
 
 ```json
-{ "mcpServers": { "play-song": { "command": "/path/to/play-song-mcp/.venv/bin/play-song-mcp" } } }
+{
+  "mcpServers": {
+    "play-song": {
+      "command": "/path/to/play-song-mcp/.venv/bin/play-song-mcp"
+    }
+  }
+}
 ```
 
 Replace `/path/to/play-song-mcp` with the absolute path to your clone. The server runs locally, so it
@@ -126,7 +134,7 @@ works from apps on the same Mac, not from Claude on your phone or in a web brows
 ```
 src/play_song_mcp/
   youtube.py   yt-dlp search + pick_best
-  player.py    open in Chrome, reuse the tab, pause / resume / state / stop via AppleScript
+  player.py    Chrome via AppleScript: open, reuse tab, pause/resume/state/stop
   server.py    MCP tools + CLI (--play)
 tests/
 docs/          architecture and sequence diagrams
